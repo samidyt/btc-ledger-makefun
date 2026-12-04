@@ -79,8 +79,17 @@ nothing in any regime, so it was left out.
   scoring) driving the real `main.py` as a subprocess on the practice
   dataset: score 1.051400 BTC, final 1.072268 BTC, worst drawdown 1.946%,
   5 filled trades, no rejected orders. Identical on repeated runs.
-- Kit grader (`grade-local --driver process`) could not run on this
-  machine: it requires `python3.13` on PATH and only 3.12 is installed
-  (no docker available). The bot uses stdlib-only code compatible with
-  3.12 and 3.13, and the subprocess harness above reproduces the house
-  engine exactly; the server-side grade is the remaining check.
+- Kit grader (`grade-local --driver process`, Python 3.13 built from
+  source on this machine): **status finished, valid, no error** —
+  score 1,051,399,724,273 pBTC (1.051400 BTC), final 1.072268 BTC, worst
+  drawdown 19,462 ppm (1.9462%), 5 filled trades, 0 rejected orders, 864
+  lines, constraints compliant, ranked: true. The two runs reproduced
+  (l1 reproduced: true) with identical action logs. The only mismatch the
+  grader reports is its own Node version (v24.22.1 here vs v26.13.1 on the
+  server), which it states moves `result_sha256`, not the entry's score.
+  `result_sha256` for this grade:
+  `54cba93e4741bdea019428c9974a735cd0fae45961baee5857d8ff5817fbda7a`.
+  Prize eligibility is false in this local grade only because no
+  transcripts were passed (`no_transcripts`) — the bundle is attached at
+  submission time. The docker driver could not be used (no docker on this
+  machine); the server grades in its pinned docker sandbox.
